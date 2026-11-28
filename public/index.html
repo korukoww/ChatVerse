@@ -94,4 +94,18 @@ P[id]=c;CU.push(c);ALL.push(id);M[id]=[];$("#ov").classList.add("hid");save();re
 function sets2(id){cur=id;sets();cur=null}
 load();Object.values(P).forEach(c=>{c.r=0;if(["Babe","Crush","Ex","Babe / Girlfriend"].includes(c.role))c.role="Friend"});ALL.forEach(id=>{if(!M[id])M[id]=[];if(!M[id].length&&SEED[id]){M[id].push({w:SEED[id][0]==="babe"?"babe":SEED[id][0],t:SEED[id][1]});U[id]=1}});
 note();renderList();checkAPI();
+<script>
+window.addEventListener("error", function(e) {
+  const box = document.getElementById("ai");
+  if (box) {
+    box.textContent = "ERROR: " + e.message + " | Line: " + e.lineno;
+  }
+});
+window.addEventListener("unhandledrejection", function(e) {
+  const box = document.getElementById("ai");
+  if (box) {
+    box.textContent = "ERROR: " + e.reason;
+  }
+});
+</script>
 </script></body></html>
